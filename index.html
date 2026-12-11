@@ -179,6 +179,44 @@ main{position:relative;z-index:2}
 .card .mark .tkr{font-size:11px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
 .card .note{margin-top:7px;font-size:.92rem;font-weight:300;line-height:1.55;color:rgba(255,255,255,.55);max-width:32ch}
 
+/* ---------- plan ---------- */
+.plan-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);margin-top:38px;align-items:start}
+.ledger{border-top:1px solid var(--hair)}
+.ledger .row{display:grid;grid-template-columns:1fr auto;gap:16px;padding:14px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.ledger .lbl{font-weight:300;font-size:clamp(.9rem,1.25vw,.99rem);color:rgba(255,255,255,.84);line-height:1.4}
+.ledger .lbl small{display:block;margin-top:4px;font-size:.78rem;font-weight:300;color:rgba(255,255,255,.4)}
+.ledger .amt{font-variant-numeric:tabular-nums;font-size:clamp(.9rem,1.25vw,.99rem);color:#fff;white-space:nowrap}
+.ledger .amt i{font-style:normal;color:var(--dim);font-size:.82em;margin-left:9px}
+.ledger .row.total{border-bottom:0;padding-top:18px}
+.ledger .row.total .lbl,.ledger .row.total .amt{font-weight:600}
+.flows{border-top:1px solid var(--hair)}
+.flow{display:grid;grid-template-columns:58px 1fr;gap:16px;padding:17px 0;border-bottom:1px solid var(--hair);align-items:start}
+.flow .pct{font-family:"Marcellus",Georgia,serif;font-size:1.4rem;line-height:1;color:#fff}
+.flow .d{font-size:.95rem;font-weight:300;line-height:1.55;color:rgba(255,255,255,.78)}
+.flow .d b{font-weight:600;color:#fff}
+.plan-note{margin-top:24px;font-size:.85rem;font-weight:300;line-height:1.65;color:rgba(255,255,255,.4);max-width:48ch}
+
+
+/* plan slide: keep it on one screen */
+#plan{padding-top:118px;padding-bottom:56px;justify-content:center}
+#plan .display{font-size:clamp(1.95rem,4.4vw,3.4rem);max-width:30ch}
+#plan .sub{margin-top:18px;font-size:clamp(.95rem,1.25vw,1.05rem);max-width:56ch}
+#plan .plan-wrap{margin-top:28px}
+#plan .ledger .row{padding:9px 0}
+#plan .ledger .row.total{padding-top:13px}
+#plan .flow{padding:12px 0}
+#plan .flow .pct{font-size:1.22rem}
+#plan .flow .d{font-size:.9rem;line-height:1.5}
+#plan .plan-note{margin-top:16px;font-size:.8rem}
+@media(max-width:960px){
+  #plan{padding-top:112px;padding-bottom:48px}
+  #plan .ledger .row{padding:11px 0}
+  #plan .flow{padding:14px 0}
+}
+@media(max-width:799px){
+  #plan .display{font-size:clamp(1.8rem,7.6vw,2.5rem)}
+}
+
 /* ---------- principles ---------- */
 .plist{border-top:1px solid var(--hair);margin-top:38px;max-width:820px}
 .plist li{
@@ -204,6 +242,7 @@ footer .fnote{max-width:52ch;line-height:1.6}
   :root{--pad:28px}
   .cards{grid-template-columns:1fr}
   .card{min-height:210px}
+  .plan-wrap{grid-template-columns:1fr;gap:30px}
   .tag{position:static;margin-top:34px}
   .slide{padding:118px var(--pad) 56px}
 }
@@ -242,6 +281,7 @@ footer .fnote{max-width:52ch;line-height:1.6}
     <button type="button" role="tab" data-go="thesis" aria-selected="false">THESIS</button>
     <button type="button" role="tab" data-go="work" aria-selected="false">WHAT WE DO</button>
     <button type="button" role="tab" data-go="portfolio" aria-selected="false">PORTFOLIO</button>
+    <button type="button" role="tab" data-go="plan" aria-selected="false">PLAN</button>
     <button type="button" role="tab" data-go="principles" aria-selected="false">PRINCIPLES</button>
   </nav>
   <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="sheet" aria-label="Open menu">
@@ -254,7 +294,8 @@ footer .fnote{max-width:52ch;line-height:1.6}
     <li><button type="button" data-go="thesis"><span class="sheet-num">01</span>Thesis</button></li>
     <li><button type="button" data-go="work"><span class="sheet-num">02</span>What we do</button></li>
     <li><button type="button" data-go="portfolio"><span class="sheet-num">03</span>Portfolio</button></li>
-    <li><button type="button" data-go="principles"><span class="sheet-num">04</span>Principles</button></li>
+    <li><button type="button" data-go="plan"><span class="sheet-num">04</span>Plan</button></li>
+    <li><button type="button" data-go="principles"><span class="sheet-num">05</span>Principles</button></li>
   </ol>
 </nav>
 
@@ -305,6 +346,38 @@ footer .fnote{max-width:52ch;line-height:1.6}
       </article>
     </div>
     <p class="tag">Two assets. No leverage, no yield products, no counterparty risk beyond allocated custody.</p>
+  </section>
+
+  <section id="plan" class="slide">
+    <p class="kicker reveal d1">The next allocation</p>
+    <div class="rule"></div>
+    <h1 class="display reveal d2">Rp 100 million. One boat. One purpose.</h1>
+    <p class="sub reveal d3">When the firm has a spare Rp 100 million, it does not go into a fifth asset. It buys a fishing boat, hands it to a fishermen's family on the coast, and the income it earns pays for orphans to stay in school.</p>
+
+    <div class="plan-wrap">
+      <div class="reveal d4">
+        <div class="ledger">
+          <div class="row"><span class="lbl">Wooden fishing boat, 7–8 m<small>Built locally, single owner, documented</small></span><span class="amt">Rp 42,000,000</span></div>
+          <div class="row"><span class="lbl">Outboard engine<small>Serviced, spare propeller included</small></span><span class="amt">Rp 21,000,000</span></div>
+          <div class="row"><span class="lbl">Nets, lines, safety gear<small>Life jackets, GPS, lights, radio</small></span><span class="amt">Rp 9,000,000</span></div>
+          <div class="row"><span class="lbl">Registration &amp; permits<small>Vessel papers, local harbour fees</small></span><span class="amt">Rp 4,500,000</span></div>
+          <div class="row"><span class="lbl">Working capital<small>First three months of fuel and ice</small></span><span class="amt">Rp 18,000,000</span></div>
+          <div class="row"><span class="lbl">Repair reserve<small>Held aside, untouched, for hull and engine</small></span><span class="amt">Rp 5,500,000</span></div>
+          <div class="row total"><span class="lbl">Allocated</span><span class="amt">Rp 100,000,000</span></div>
+        </div>
+      </div>
+
+      <div class="reveal d4">
+        <div class="flows">
+          <div class="flow"><div class="pct">40%</div><div class="d"><b>The fishermen who run it.</b> The crew keeps the largest share of every catch. The boat is theirs to operate, not a rental they owe money on.</div></div>
+          <div class="flow"><div class="pct">25%</div><div class="d"><b>Fleet reserve.</b> Fuel, ice, engine service, and the slow replacement fund — so the boat is still working in year ten.</div></div>
+          <div class="flow"><div class="pct">20%</div><div class="d"><b>School fund for orphans.</b> Fees, uniforms, books, and transport, paid directly to the school — never in cash.</div></div>
+          <div class="flow"><div class="pct">10%</div><div class="d"><b>Operations and compliance.</b> Permits, insurance, accounting. The part that keeps it legal instead of informal.</div></div>
+          <div class="flow"><div class="pct">5%</div><div class="d"><b>Next boat.</b> Slow, boring, compounding — the same discipline as the portfolio, applied to something that floats.</div></div>
+        </div>
+        <p class="plan-note">This is a plan, not a claim. No boat exists yet. The target is one vessel, one coastal village, and a school fund that outlives the boat — with every rupiah recorded the same way as the Bitcoin and gold.</p>
+      </div>
+    </div>
   </section>
 
   <section id="principles" class="slide">
