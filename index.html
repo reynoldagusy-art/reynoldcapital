@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REYNOLD RESEARCH — Private Crypto Investment Firm</title>
+<meta name="description" content="REYNOLD RESEARCH adalah private investment firm yang mengelola modal perusahaan dan investor privat di aset digital — dengan mandat tertulis, kustodi multi-signature, dan pelaporan kuartalan.">
+<meta property="og:title" content="REYNOLD RESEARCH — Private Crypto Investment Firm">
+<meta property="og:description" content="Mandat privat untuk modal perusahaan di aset digital. Riset, eksekusi, kustodi, pelaporan.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080a; --surface:#0c0e11; --surface2:#111418; --ink:#f4f4f0;
+  --muted:#8d918f; --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --gold:#d8b26c; --gold-soft:rgba(216,178,108,.13); --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(90%,var(--max));margin:auto}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+/* ---------- nav ---------- */
+header.top{position:fixed;inset:0 0 auto 0;z-index:60;padding:20px 0;transition:.4s}
+header.top.solid{background:rgba(7,8,10,.82);backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;font-size:12.5px;font-weight:700;letter-spacing:.22em}
+.brand .mark{width:22px;height:22px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;flex:0 0 auto}
+.brand .mark::after{content:"";width:6px;height:6px;background:var(--gold);border-radius:50%}
+.brand em{font-style:normal;color:var(--gold)}
+.links{display:flex;align-items:center;gap:30px;font-size:11.5px;letter-spacing:.13em;color:#a8adaa}
+.links a{transition:.2s}
+.links a:hover{color:var(--gold)}
+.nav-cta{
+  border:1px solid var(--line2);border-radius:100px;padding:10px 18px;font-size:11.5px;
+  letter-spacing:.12em;color:#e9eae6;transition:.25s
+}
+.nav-cta:hover{background:var(--ink);color:#08090b;border-color:var(--ink)}
+@media(max-width:900px){.links{display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:130px 0 70px;overflow:hidden}
+.hero .grid-lines{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:96px 96px;
+  mask-image:radial-gradient(120% 80% at 60% 20%,#000 0%,transparent 78%);
+  -webkit-mask-image:radial-gradient(120% 80% at 60% 20%,#000 0%,transparent 78%);
+}
+.hero .aura{position:absolute;width:720px;height:720px;border-radius:50%;right:-230px;top:-140px;
+  background:radial-gradient(circle,rgba(216,178,108,.17),transparent 62%);filter:blur(30px);pointer-events:none}
+.hero .aura.two{left:-320px;right:auto;bottom:-380px;top:auto;width:640px;height:640px;
+  background:radial-gradient(circle,rgba(90,140,255,.10),transparent 65%)}
+.hero-in{position:relative;z-index:2;width:100%}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.28em;color:#b9bdb7;text-transform:uppercase}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--gold-soft)}
+h1.hero-title{
+  font-family:"Instrument Serif",Georgia,serif;font-weight:400;
+  font-size:clamp(52px,9.2vw,128px);line-height:.9;letter-spacing:-.03em;margin:26px 0 0;
+}
+h1.hero-title span{display:block}
+h1.hero-title .gold{
+  color:transparent;background:linear-gradient(100deg,#f0d7a6,#d8b26c 45%,#9a7a3f 95%);
+  -webkit-background-clip:text;background-clip:text;
+}
+.hero-sub{max-width:560px;color:var(--muted);font-size:16px;line-height:1.65;margin-top:28px}
+.hero-sub b{color:#dfe1db;font-weight:500}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:100px;padding:14px 24px;font-size:12.5px;font-weight:600;letter-spacing:.05em;transition:.25s;border:1px solid transparent}
+.btn.pri{background:var(--gold);color:#0a0b0c}
+.btn.pri:hover{background:#ecd0a0;transform:translateY(-1px)}
+.btn.sec{border-color:var(--line2);color:#e8eae5}
+.btn.sec:hover{border-color:var(--gold);color:var(--gold)}
+.hero-meta{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:74px;
+  border-top:1px solid var(--line);padding-top:22px;max-width:900px
+}
+.hero-meta div span{display:block;font-size:9.5px;letter-spacing:.2em;color:#767b77;text-transform:uppercase;margin-bottom:7px}
+.hero-meta div strong{font-size:13px;font-weight:500;color:#d5d8d2;letter-spacing:.02em}
+@media(max-width:820px){
+  .hero-meta{grid-template-columns:repeat(2,1fr);gap:22px;margin-top:54px}
+  .hero{min-height:auto;padding:135px 0 80px}
+}
+
+/* ---------- market strip ---------- */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#080a0c}
+.strip-in{display:flex;align-items:center;gap:30px;padding:15px 0;overflow:hidden}
+.strip .tag{font-size:9.5px;letter-spacing:.24em;color:#6f736f;text-transform:uppercase;white-space:nowrap}
+.quotes{display:flex;gap:34px;overflow-x:auto;scrollbar-width:none;flex:1}
+.quotes::-webkit-scrollbar{display:none}
+.q{display:flex;align-items:baseline;gap:9px;white-space:nowrap;font-size:12.5px}
+.q i{font-style:normal;color:#9aa09b;font-size:10.5px;letter-spacing:.14em}
+.q b{font-weight:500;color:#e7e9e3}
+.q s{text-decoration:none;font-size:10.5px;color:#6f8f6f}
+.q s.dn{color:#a87575}
+
+/* ---------- sections ---------- */
+section{padding:110px 0;position:relative}
+.sec-head{display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:end;margin-bottom:52px}
+.kicker{font-size:10px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:18px}
+h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(36px,5.4vw,66px);line-height:.98;letter-spacing:-.025em}
+h2 em{font-style:italic;color:var(--gold)}
+.sec-head p{color:var(--muted);font-size:14.5px;line-height:1.75;max-width:420px;justify-self:end}
+@media(max-width:860px){.sec-head{grid-template-columns:1fr;gap:22px}.sec-head p{justify-self:start}}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.75,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* mandate */
+.mandate{border-top:1px solid var(--line)}
+.mandate-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:60px;align-items:start}
+.mandate p.lead{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(24px,2.7vw,33px);line-height:1.35;color:#e9eae4;letter-spacing:-.01em}
+.mandate p.lead b{font-weight:400;color:var(--gold)}
+.body-copy{color:var(--muted);font-size:14.5px;line-height:1.8;margin-top:26px}
+.body-copy + .body-copy{margin-top:16px}
+.facts{border-top:1px solid var(--line)}
+.fact{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.fact i{font-style:normal;font-size:9.5px;letter-spacing:.18em;color:#6f736f}
+.fact b{font-weight:500;font-size:14px;color:#dcdfd9}
+.fact span{display:block;color:#82877f;font-size:12.5px;margin-top:4px;font-weight:300}
+@media(max-width:900px){.mandate-grid{grid-template-columns:1fr;gap:36px}}
+
+/* strategy cards */
+.strat-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:44px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{
+  position:relative;padding:32px 30px 34px;border:1px solid var(--line);border-radius:4px;
+  background:linear-gradient(160deg,#0e1114,#090b0d 70%);overflow:hidden;transition:.4s;
+}
+.card::before{content:"";position:absolute;left:0;top:0;height:1px;width:0;background:linear-gradient(90deg,var(--gold),transparent);transition:.55s}
+.card:hover{border-color:rgba(216,178,108,.34);transform:translateY(-3px)}
+.card:hover::before{width:100%}
+.card .n{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--gold);letter-spacing:.16em}
+.card h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;margin:26px 0 12px;letter-spacing:-.01em}
+.card p{color:#8d918f;font-size:13.6px;line-height:1.7}
+.card ul{list-style:none;margin-top:20px;display:flex;flex-wrap:wrap;gap:7px}
+.card li{font-size:10px;letter-spacing:.09em;color:#a9aea6;border:1px solid var(--line);border-radius:100px;padding:5px 10px}
+@media(max-width:820px){.cards{grid-template-columns:1fr}}
+
+/* quote band */
+.band{padding:120px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:radial-gradient(120% 130% at 50% 0%,#0f1316 0%,#07080a 62%)}
+.band h2{font-size:clamp(34px,5.2vw,64px);max-width:960px;line-height:1.05}
+.band .under{display:flex;gap:26px;margin-top:34px;color:#6f736f;font-size:10px;letter-spacing:.26em;text-transform:uppercase;flex-wrap:wrap}
+
+/* process */
+.steps{border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:64px 1.05fr 1.3fr;gap:26px;padding:26px 6px;border-bottom:1px solid var(--line);align-items:baseline;transition:.3s}
+.step:hover{background:linear-gradient(90deg,rgba(216,178,108,.05),transparent 70%)}
+.step .n{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--gold);letter-spacing:.1em}
+.step h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:24px;letter-spacing:-.01em}
+.step p{color:#8b908c;font-size:13.4px;line-height:1.7}
+@media(max-width:820px){.step{grid-template-columns:34px 1fr;gap:6px 16px}.step p{grid-column:2}}
+
+/* custody */
+.custody{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.custody > div{background:#0a0c0e;padding:30px 26px 34px}
+.custody .ic{width:34px;height:34px;border:1px solid rgba(216,178,108,.4);border-radius:50%;display:grid;place-items:center;margin-bottom:22px}
+.custody .ic svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:1.4}
+.custody h3{font-size:14px;font-weight:600;letter-spacing:.02em;margin-bottom:9px}
+.custody p{font-size:12.8px;color:#858a85;line-height:1.7}
+@media(max-width:820px){.custody{grid-template-columns:1fr}}
+
+/* stats row */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:38px 26px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:"Instrument Serif",Georgia,serif;font-size:44px;line-height:1;letter-spacing:-.02em;color:#f0f1ec}
+.stat b i{font-style:normal;color:var(--gold);font-size:22px;vertical-align:super}
+.stat span{display:block;margin-top:10px;font-size:9.5px;letter-spacing:.18em;color:#757a75;text-transform:uppercase}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}.stat{border-bottom:1px solid var(--line)}}
+
+/* eligibility + faq */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.two h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:27px;margin-bottom:20px}
+.tick{list-style:none}
+.tick li{position:relative;padding:13px 0 13px 26px;border-bottom:1px solid var(--line);font-size:13.6px;color:#a7aca6;line-height:1.6}
+.tick li::before{content:"";position:absolute;left:0;top:20px;width:9px;height:9px;border-left:1px solid var(--gold);border-bottom:1px solid var(--gold);transform:rotate(-45deg)}
+details{border-bottom:1px solid var(--line);padding:15px 0}
+summary{cursor:pointer;list-style:none;font-size:13.6px;color:#dfe2dc;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-weight:300;font-size:16px}
+details[open] summary::after{content:"–"}
+details p{color:#8b908c;font-size:13px;line-height:1.75;margin-top:12px}
+@media(max-width:860px){.two{grid-template-columns:1fr;gap:40px}}
+
+/* contact */
+.contact{padding-bottom:0}
+.cbox{
+  border:1px solid rgba(216,178,108,.28);border-radius:6px;padding:64px 50px;
+  background:radial-gradient(120% 140% at 20% 0%,#15181a 0%,#0a0c0e 55%);
+  display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;position:relative;overflow:hidden
+}
+.cbox::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-190px;bottom:-240px;
+  background:radial-gradient(circle,rgba(216,178,108,.16),transparent 65%)}
+.cbox h2{margin-top:8px;font-size:clamp(32px,4.4vw,54px)}
+.cbox p{color:#9a9f99;font-size:14px;line-height:1.75;margin-top:18px;max-width:440px}
+.c-links{display:flex;flex-direction:column;gap:12px}
+.clink{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid var(--line2);
+  border-radius:100px;padding:15px 22px;font-size:12.5px;transition:.25s;background:rgba(255,255,255,.02)}
+.clink span:first-child{color:#8e938d;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase}
+.clink:hover{border-color:var(--gold);background:rgba(216,178,108,.08)}
+.clink b{font-weight:500;color:#eef0ea;white-space:nowrap}
+@media(max-width:900px){.cbox{grid-template-columns:1fr;padding:44px 26px;gap:30px}.clink{flex-direction:column;align-items:flex-start;gap:4px;border-radius:14px}}
+
+/* footer */
+footer{padding:64px 0 40px;margin-top:90px;border-top:1px solid var(--line)}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+footer .brand{margin-bottom:16px}
+footer p.small{color:#767b76;font-size:12px;line-height:1.8;max-width:430px}
+footer h4{font-size:9.5px;letter-spacing:.22em;color:#8b908b;text-transform:uppercase;margin-bottom:14px}
+footer .f-links{display:flex;flex-direction:column;gap:9px;font-size:12.5px;color:#a2a7a1}
+footer .f-links a:hover{color:var(--gold)}
+.legal{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#666b66;font-size:10.5px;letter-spacing:.04em}
+@media(max-width:820px){.f-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="mark"></span>REYNOLD <em>RESEARCH</em></a>
+    <nav class="links">
+      <a href="#mandate">MANDATE</a>
+      <a href="#strategy">STRATEGY</a>
+      <a href="#process">PROCESS</a>
+      <a href="#custody">CUSTODY</a>
+      <a href="#access">ACCESS</a>
+    </nav>
+    <a class="nav-cta" href="https://wa.me/6289699673553?text=Halo%20Reynold%20Research%2C%20saya%20ingin%20membahas%20mandat%20investasi%20privat." target="_blank" rel="noopener">REQUEST INTRO</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="grid-lines"></div>
+  <div class="aura"></div><div class="aura two"></div>
+  <div class="wrap hero-in">
+    <div class="eyebrow reveal"><span class="dot"></span>Private Crypto Investment Firm · Jakarta</div>
+    <h1 class="hero-title reveal">
+      <span>CAPITAL,</span>
+      <span class="gold">UNDERWRITTEN.</span>
+    </h1>
+    <p class="hero-sub reveal">
+      REYNOLD RESEARCH mengelola modal perusahaan, family office, dan investor privat di aset digital.
+      Bukan produk retail, bukan sinyal trading — <b>satu mandat tertulis</b> dengan riset, eksekusi,
+      kustodi, dan pelaporan yang bisa diaudit.
+    </p>
+    <div class="actions reveal">
+      <a class="btn pri" href="https://wa.me/6289699673553?text=Halo%20Reynold%20Research%2C%20saya%20ingin%20meminta%20deck%20mandat%20privat." target="_blank" rel="noopener">Request private deck →</a>
+      <a class="btn sec" href="#strategy">Lihat strategi</a>
+    </div>
+    <div class="hero-meta reveal">
+      <div><span>Structure</span><strong>Private mandate</strong></div>
+      <div><span>Universe</span><strong>Digital assets</strong></div>
+      <div><span>Custody</span><strong>Multi-signature</strong></div>
+      <div><span>Reporting</span><strong>Monthly &amp; quarterly</strong></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap strip-in">
+    <div class="tag">Market reference</div>
+    <div class="quotes" id="quotes">
+      <div class="q"><i>BTC</i><b id="p-btc">—</b><s id="c-btc">·</s></div>
+      <div class="q"><i>ETH</i><b id="p-eth">—</b><s id="c-eth">·</s></div>
+      <div class="q"><i>SOL</i><b id="p-sol">—</b><s id="c-sol">·</s></div>
+      <div class="q"><i>USDT/IDR</i><b id="p-usdt">—</b><s>reference</s></div>
+    </div>
+    <div class="tag" id="qstamp">live · coingecko</div>
+  </div>
+</div>
+
+<section id="mandate" class="mandate">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">01 — Mandate</div>
+        <h2>Firm privat,<br>bukan produk <em>publik.</em></h2>
+      </div>
+      <p>Kami tidak mengumpulkan dana publik dan tidak menawarkan unit penyertaan. Setiap klien adalah satu perjanjian terpisah dengan tujuan, batas risiko, dan kewajiban pelaporan yang disepakati lebih dulu.</p>
+    </div>
+    <div class="mandate-grid">
+      <div class="reveal">
+        <p class="lead">Aset digital bukan sekadar volatilitas. Bagi perusahaan, ini adalah <b>treasury question</b> — berapa eksposur yang wajar, disimpan di mana, dan bagaimana dipertanggungjawabkan.</p>
+        <p class="body-copy">REYNOLD RESEARCH dibangun untuk menjawab pertanyaan itu secara institusional. Kami menggabungkan riset on-chain, disiplin alokasi, dan administrasi yang rapi — sehingga eksposur crypto dapat masuk ke neraca perusahaan tanpa menjadi pos yang tidak bisa dijelaskan kepada direksi, auditor, atau pemegang saham.</p>
+        <p class="body-copy">Pendekatan kami sengaja konservatif: ukuran posisi ditentukan lebih dulu, bukan setelah pasar bergerak. Tidak ada leverage tersembunyi, tidak ada janji return, tidak ada klaim “risk-free yield”.</p>
+      </div>
+      <div class="facts reveal">
+        <div class="fact"><i>ENTITY</i><div><b>Private investment firm</b><span>Bukan reksa dana, bukan exchange, bukan penasihat publik</span></div></div>
+        <div class="fact"><i>CLIENTS</i><div><b>Perusahaan &amp; investor privat</b><span>PT, family office, high-net-worth individual</span></div></div>
+        <div class="fact"><i>MANDATE</i><div><b>Discretionary atau advisory</b><span>Dikelola penuh, atau eksekusi atas persetujuan klien</span></div></div>
+        <div class="fact"><i>HORIZON</i><div><b>12–36 bulan</b><span>Bukan trading harian, bukan posisi spekulatif jangka pendek</span></div></div>
+        <div class="fact"><i>GEOGRAPHY</i><div><b>Indonesia-based, global market</b><span>Eksekusi melalui venue dan kustodian tervalidasi</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="strategy">
+  <div class="wrap">
+    <div class="strat-head reveal">
+      <div>
+        <div class="kicker">02 — Strategy</div>
+        <h2 style="margin-top:0">Empat lapis<br>eksposur.</h2>
+      </div>
+      <p style="color:var(--muted);font-size:14px;line-height:1.75;max-width:380px">Setiap lapis punya batas maksimum, alasan ekonomi, dan cara keluar. Alokasi final ditentukan bersama klien di dalam mandat.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="n">LAYER 01</div>
+        <h3>Core digital assets</h3>
+        <p>Akumulasi terstruktur pada aset dengan likuiditas terdalam dan tesis paling matang. Posisi inti portofolio, dibangun bertahap, bukan sekali beli.</p>
+        <ul><li>BTC</li><li>ETH</li><li>DCA terukur</li><li>Rebalancing band</li></ul>
+      </article>
+      <article class="card reveal">
+        <div class="n">LAYER 02</div>
+        <h3>On-chain yield</h3>
+        <p>Hasil dari aktivitas ekonomi jaringan — staking, validator, dan struktur delta-neutral. Return harus bisa dijelaskan sumbernya, bukan dari insentif token sementara.</p>
+        <ul><li>Staking</li><li>Liquid staking</li><li>Delta-neutral</li><li>Counterparty review</li></ul>
+      </article>
+      <article class="card reveal">
+        <div class="n">LAYER 03</div>
+        <h3>Early-stage protocols</h3>
+        <p>Posisi minoritas di protokol dan infrastruktur tahap awal, dengan tiket kecil dan diversifikasi lebar. Bagian portofolio yang boleh gagal seluruhnya.</p>
+        <ul><li>Token round</li><li>Equity / SAFT</li><li>Vesting</li><li>Small ticket</li></ul>
+      </article>
+      <article class="card reveal">
+        <div class="n">LAYER 04</div>
+        <h3>Risk overlay</h3>
+        <p>Lapisan yang tidak mencari return: cadangan stablecoin, lindung nilai, dan aturan drawdown. Fungsinya menjaga mandat tetap hidup saat pasar tidak kooperatif.</p>
+        <ul><li>Stablecoin buffer</li><li>Hedging</li><li>Drawdown rule</li><li>Liquidity reserve</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap reveal">
+    <div class="kicker">03 — Principles</div>
+    <h2>“Kami tidak membeli narasi. Kami menulis <em>risiko</em> lebih dulu, lalu memutuskan apakah return-nya layak.”</h2>
+    <div class="under"><span>Position sizing first</span><span>No hidden leverage</span><span>Explainable yield</span><span>Written mandate</span></div>
+  </div>
+</div>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">04 — Process</div>
+        <h2>Lima langkah,<br>satu <em>jejak audit.</em></h2>
+      </div>
+      <p>Proses yang sama untuk setiap mandat. Yang berubah hanya parameter: tujuan, horizon, batas risiko, dan frekuensi pelaporan.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">01</div><h3>Mandate &amp; eligibility</h3><p>Diskusi tujuan, profil risiko, sumber dana, dan dokumen entitas. Keluar dari proses ini dengan ringkasan mandat tertulis — atau tidak lanjut sama sekali.</p></div>
+      <div class="step reveal"><div class="n">02</div><h3>Allocation design</h3><p>Menyusun bobot per lapis, batas posisi maksimum, dan aturan drawdown. Disetujui klien sebelum satu rupiah pun dialokasikan.</p></div>
+      <div class="step reveal"><div class="n">03</div><h3>Execution</h3><p>Eksekusi bertahap melalui venue tervalidasi, dengan pencatatan harga, biaya, dan waktu untuk setiap transaksi.</p></div>
+      <div class="step reveal"><div class="n">04</div><h3>Custody &amp; controls</h3><p>Aset disimpan pada konfigurasi multi-signature dengan pemisahan kunci. Tidak ada satu pihak yang bisa memindahkan dana sendiri.</p></div>
+      <div class="step reveal"><div class="n">05</div><h3>Reporting &amp; review</h3><p>Laporan posisi bulanan, review kinerja kuartalan, dan rebalancing sesuai band yang sudah disepakati — bukan sesuai sentimen pasar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="custody" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="kicker">05 — Custody &amp; control</div>
+        <h2>Kunci dipisah.<br>Dana tidak <em>sendirian.</em></h2>
+      </div>
+      <p>Risiko terbesar di aset digital bukan harga, tapi siapa yang memegang kunci. Struktur kustodi kami dirancang agar satu kesalahan atau satu orang tidak cukup untuk memindahkan dana.</p>
+    </div>
+    <div class="custody reveal">
+      <div>
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>Multi-signature</h3>
+        <p>Setiap perpindahan dana membutuhkan persetujuan lebih dari satu penandatangan independen.</p>
+      </div>
+      <div>
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V7l7-4z"/></svg></div>
+        <h3>Cold storage</h3>
+        <p>Mayoritas aset disimpan offline. Koneksi ke pasar hanya untuk porsi likuiditas operasional.</p>
+      </div>
+      <div>
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18V6m0 12h16"/><path d="M8 15l3.5-4 3 2.5L20 7"/></svg></div>
+        <h3>Portfolio limits</h3>
+        <p>Batas posisi, batas lapis, dan aturan drawdown tertulis — dihitung, bukan diperkirakan.</p>
+      </div>
+      <div>
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+        <h3>Transaction log</h3>
+        <p>Setiap eksekusi tercatat: harga, biaya, waktu, dan alasan. Siap untuk audit internal maupun eksternal.</p>
+      </div>
+      <div>
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg></div>
+        <h3>Documentation</h3>
+        <p>Mandat, kebijakan risiko, dan laporan tersimpan sebagai dokumen yang bisa dibaca direksi dan auditor.</p>
+      </div>
+      <div>
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+        <h3>Segregation</h3>
+        <p>Aset klien tidak dicampur dengan aset firma. Tidak ada penggunaan dana klien untuk operasional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b>24<i>/</i>7</b><span>Market, non-stop</span></div>
+      <div class="stat"><b>2<i>+</i></b><span>Signers per transfer</span></div>
+      <div class="stat"><b>4</b><span>Exposure layers</span></div>
+      <div class="stat"><b>0</b><span>Hidden leverage</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="access" style="padding-top:0">
+  <div class="wrap">
+    <div class="two">
+      <div class="reveal">
+        <div class="kicker">06 — Access</div>
+        <h3>Untuk siapa mandat ini</h3>
+        <ul class="tick">
+          <li>Perusahaan yang ingin menempatkan sebagian kas dalam aset digital secara terukur.</li>
+          <li>Family office dan individu dengan portofolio di atas Rp 1 miliar yang mencari struktur, bukan sinyal.</li>
+          <li>Founder atau pemegang token yang butuh manajemen treasury dan disiplin exit.</li>
+          <li>Investor yang sudah pernah kehilangan uang karena eksekusi tanpa aturan.</li>
+        </ul>
+        <h3 style="margin-top:34px">Yang tidak kami lakukan</h3>
+        <ul class="tick">
+          <li>Menjanjikan return tetap, “profit pasti”, atau garansi modal.</li>
+          <li>Mengumpulkan dana publik atau menawarkan unit penyertaan.</li>
+          <li>Menerima dana tanpa kejelasan sumber dana dan identitas pemilik manfaat.</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <div class="kicker">07 — FAQ</div>
+        <h3>Sering ditanyakan</h3>
+        <details><summary>Minimum alokasi berapa?</summary><p>Ditentukan per mandat dan bergantung pada struktur yang dipilih. Sebagai acuan, mandat discretionary kami mulai dari alokasi yang memungkinkan diversifikasi lintas lapis tanpa konsentrasi berlebih. Angka pasti dibahas pada sesi pertama.</p></details>
+        <details><summary>Apakah dana saya bisa ditarik kapan saja?</summary><p>Ada periode dan mekanisme penarikan yang ditulis di mandat — termasuk waktu penyelesaian untuk posisi staking atau instrumen bervesting. Kami tidak memakai lock-up tersembunyi.</p></details>
+        <details><summary>Bagaimana biaya dihitung?</summary><p>Struktur biaya terdiri dari biaya manajemen dan, untuk mandat tertentu, bagi hasil. Tidak ada biaya tersembunyi dari spread atau markup eksekusi; semua biaya transaksi dilaporkan.</p></details>
+        <details><summary>Apakah ini legal di Indonesia?</summary><p>Penempatan modal dilakukan berdasarkan perjanjian privat antar pihak, dengan memperhatikan ketentuan yang berlaku atas aset kripto dan jasa keuangan di Indonesia. Klien bertanggung jawab atas kepatuhan pajak dan pelaporan entitasnya; kami menyediakan dokumentasi yang dibutuhkan.</p></details>
+        <details><summary>Bagaimana kalau pasar turun tajam?</summary><p>Ada aturan drawdown dan cadangan likuiditas di dalam mandat. Tujuannya membatasi kerusakan, bukan memprediksi harga. Keputusan tetap mengikuti aturan tertulis, bukan reaksi terhadap berita.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="cbox reveal">
+      <div>
+        <div class="kicker">08 — Request introduction</div>
+        <h2>Mulai dari<br>satu percakapan.</h2>
+        <p>Sesi pertama berisi pemetaan tujuan, eksposur yang sudah ada, dan batas risiko. Jika tidak cocok, kami akan mengatakannya di sesi itu juga.</p>
+      </div>
+      <div class="c-links">
+        <a class="clink" href="https://wa.me/6289699673553?text=Halo%20Reynold%20Research%2C%20saya%20ingin%20meminta%20private%20deck%20dan%20membahas%20mandat." target="_blank" rel="noopener"><span>WhatsApp</span><b>+62 896-9967-3553</b></a>
+        <a class="clink" href="mailto:reynold.agusy@gmail.com?subject=Private%20mandate%20inquiry%20—%20Reynold%20Research"><span>Email</span><b>reynold.agusy@gmail.com</b></a>
+        <a class="clink" href="#mandate"><span>First step</span><b>Mandate summary →</b></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="brand"><span class="mark"></span>REYNOLD <em>RESEARCH</em></div>
+        <p class="small">Private investment firm untuk aset digital. Mandat privat, kustodi multi-signature, pelaporan bulanan dan kuartalan.</p>
+      </div>
+      <div>
+        <h4>Navigasi</h4>
+        <div class="f-links">
+          <a href="#mandate">Mandate</a>
+          <a href="#strategy">Strategy</a>
+          <a href="#process">Process</a>
+          <a href="#custody">Custody</a>
+          <a href="#access">Access &amp; FAQ</a>
+        </div>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <div class="f-links">
+          <a href="https://wa.me/6289699673553" target="_blank" rel="noopener">wa.me/6289699673553</a>
+          <a href="mailto:reynold.agusy@gmail.com">reynold.agusy@gmail.com</a>
+          <a href="#contact">Request introduction</a>
+        </div>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 REYNOLD RESEARCH. All rights reserved.</span>
+      <span>Bukan penawaran efek atau unit penyertaan. Aset digital berisiko tinggi dan dapat kehilangan seluruh nilai.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const head=document.getElementById('top');
+addEventListener('scroll',()=>head.classList.toggle('solid',scrollY>24),{passive:true});
+
+const io=new IntersectionObserver((es)=>{
+  es.forEach((e,i)=>{ if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('in'),Math.min(i*70,260)); io.unobserve(e.target); } });
+},{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// live reference prices (graceful fallback)
+const fmt=(n)=> n>=1000 ? '$'+n.toLocaleString('en-US',{maximumFractionDigits:0}) : '$'+n.toLocaleString('en-US',{maximumFractionDigits:2});
+fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,tether&vs_currencies=usd,idr&include_24hr_change=true')
+ .then(r=>r.json())
+ .then(d=>{
+   [['btc','bitcoin'],['eth','ethereum'],['sol','solana']].forEach(([id,key])=>{
+     const p=d[key]; if(!p) return;
+     document.getElementById('p-'+id).textContent=fmt(p.usd);
+     const ch=p.usd_24h_change||0, el=document.getElementById('c-'+id);
+     el.textContent=(ch>=0?'▲ +':'▼ ')+ch.toFixed(1)+'%';
+     el.classList.toggle('dn',ch<0);
+   });
+   if(d.tether&&d.tether.idr){
+     document.getElementById('p-usdt').textContent='Rp '+Math.round(d.tether.idr).toLocaleString('id-ID');
+   }
+   document.getElementById('qstamp').textContent='live · coingecko';
+ })
+ .catch(()=>{ document.getElementById('qstamp').textContent='reference · offline'; });
+</script>
+</body>
+</html>
